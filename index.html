@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE LAST HUMAN - 3026</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    margin: 0;
+    padding: 0;
+    background-color: #080d12;
+    color: white;
+    font-family: 'Roboto', sans-serif;
+}
+
+html{
+scroll-behavior: smooth;
+}
+
+.navbar{
+    background-color: #080d12;
+    border-bottom: 1px solid #26343d;
+    padding: 15px;
+}
+
+.navbar-brand{
+    color: #ff3434;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.nav-link{
+    color: #c6d0d5;
+    margin: 0 8px;
+    transition: 0.3s;
+}
+
+.nav-link:hover{
+    color: #ff3434;
+}
+
+.btn1{
+    background-color: #ff3434;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn1:hover{
+    background-color: #c90000;
+    color: white;
+}
+
+.btn2{
+    background-color: transparent;
+    border: 1px solid #00d9ff;
+    color: #00d9ff;
+    padding: 12px 22px;
+    text-decoration: none;
+}
+
+.btn2:hover{
+    background-color: #00d9ff;
+    color: black;
+}
+
+.hero{
+    min-height: 90vh;
+    background: linear-gradient(rgba(0,0,0,0.75),rgba(0,0,0,0.8)),url('https://images.unsplash.com/photo-1519608487953-e999c86e7455');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    padding: 70px 8%;
+}
+
+.htxt{
+    max-width: 700px;
+}
+
+.tag{
+    color: #ff3434;
+    letter-spacing: 4px;
+    font-size: 14px;
+}
+
+.hero h1{
+    font-family: 'Orbitron', sans-serif;
+    font-size: 55px;
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+.hero p{
+    color: #b8c3c9;
+    font-size: 17px;
+    line-height: 1.8;
+    margin-top: 20px;
+}
+
+.hbtn{
+    display: inline-block;
+    margin-top: 20px;
+}
+
+.last{
+    color: #ff3434;
+}
+
+.sec{
+    padding: 80px 7%;
+}
+
+.title{
+    font-family: 'Orbitron', sans-serif;
+    color: #ff3434;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.desc{
+    color: #9caeb8;
+    margin-bottom: 40px;
+}
+
+.row{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.col{
+    flex: 1;
+    min-width: 200px;
+}
+
+.half{
+    flex: 1;
+    min-width: 280px;
+}
+
+.sbox{
+    background-color: #101a21;
+    border: 1px solid #263943;
+    padding: 25px;
+    margin-bottom: 20px;
+    transition: 0.3s;
+}
+
+.sbox:hover{
+    border-color: #ff3434;
+    transform: translateY(-5px);
+}
+
+.head{
+    color: #9caeb8;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.warn{
+    color: #ff3434;
+    font-size: 13px;
+}
+
+.num{
+    font-size: 32px;
+    color: white;
+    font-family: 'Orbitron', sans-serif;
+    margin-top: 15px;
+}
+
+.bar{
+    height: 7px;
+    background-color: #26343d;
+    margin-top: 15px;
+}
+
+.water{
+    height: 7px;
+    width: 75%;
+    background-color: #00d9ff;
+}
+
+.food{
+    height: 7px;
+    width: 48%;
+    background-color: #00d98b;
+}
+
+.power{
+    height: 7px;
+    width: 30%;
+    background-color: #ff3434;
+}
+
+.card{
+    background-color: #101a21;
+    border: 1px solid #263943;
+    color: white;
+    margin-bottom: 25px;
+    overflow: hidden;
+    transition: 0.3s;
+    flex: 1;
+    min-width: 250px;
+}
+
+.card:hover{
+    transform: translateY(-6px);
+    border-color: #00d9ff;
+}
+
+.pic{
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.info{
+    padding: 20px;
+}
+
+.zname{
+    font-family: 'Orbitron', sans-serif;
+    font-size: 19px;
+    color: #00d9ff;
+}
+
+.zstatus{
+    font-size: 12px;
+    color: #00d98b;
+}
+
+.safe{
+    color: #00d98b;
+}
+
+.restrict{
+    color: #ffb52e;
+}
+
+.unknown{
+    color: #ff3434;
+}
+
+.danger{
+    background-color: #351719;
+    border: 1px solid #ff3434;
+    padding: 20px;
+    margin-top: 15px;
+}
+
+.bottom{
+    color: #9caeb8;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+.gbox{
+    background-color: #101a21;
+    padding: 25px;
+    border-left: 3px solid #00d9ff;
+    margin-bottom: 20px;
+}
+
+.item{
+    color: #c6d0d5;
+    padding: 15px;
+    border-bottom: 1px solid #26343d;
+}
+
+.no{
+    color: #ff3434;
+    font-family: 'Orbitron', sans-serif;
+    margin-right: 15px;
+}
+
+.threat{
+    background-color: #101a21;
+    border: 1px solid #45252a;
+    padding: 25px;
+    margin-bottom: 20px;
+    flex: 1;
+    min-width: 220px;
+}
+
+.threat h4{
+    color: #ff3434;
+}
+
+.sig{
+    background-color: #101a21;
+    border: 1px solid #263943;
+    padding: 25px;
+    margin-bottom: 20px;
+    flex: 1;
+    min-width: 280px;
+}
+
+.sighead{
+    color: #00d9ff;
+    font-size: 13px;
+}
+
+.sigtext{
+    color: #9caeb8;
+    font-size: 13px;
+}
+
+.message{
+    color: white;
+    font-size: 17px;
+    margin-top: 15px;
+}
+
+.rowline{
+    border-top: 1px solid #263943;
+    margin-top: 15px;
+    padding-top: 15px;
+}
+
+.sstate{
+    color: #00d98b;
+}
+
+.sigbox{
+    background-color: #101a21;
+    padding: 30px;
+    border: 1px solid #263943;
+}
+
+.joinbox{
+    background-color: #101a21;
+    border: 1px solid #263943;
+    padding: 35px;
+    width: 80%;
+    margin: auto;
+}
+
+.joinbox label{
+    color: #9caeb8;
+    margin-top: 15px;
+}
+
+.joinbox input{
+    width: 100%;
+    background-color: #080d12;
+    border: 1px solid #263943;
+    padding: 12px;
+    color: white;
+    margin-top: 8px;
+}
+
+.joinbox textarea{
+    width: 100%;
+    background-color: #080d12;
+    border: 1px solid #263943;
+    padding: 12px;
+    color: white;
+    margin-top: 8px;
+}
+
+.joinbox input:focus{
+    outline: none;
+    border-color: #00d9ff;
+}
+
+.joinbox textarea:focus{
+    outline: none;
+    border-color: #00d9ff;
+}
+
+.foot{
+    background-color: #05090d;
+    border-top: 1px solid #263943;
+    padding: 30px;
+    text-align: center;
+    color: #82939c;
+}
+
+.foot span{
+    color: #ff3434;
+}
+
+@media(max-width:768px){
+
+.hero h1{
+    font-size: 35px;
+}
+
+.hero{
+    padding: 50px 7%;
+}
+
+.sec{
+    padding: 55px 5%;
+}
+
+.title{
+    font-size: 25px;
+}
+
+.navbar-nav{
+    text-align: center;
+}
+
+.joinbox{
+    width: 100%;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg">
+<div class="container">
+
+<a class="navbar-brand" href="#home">THE LAST HUMAN</a>
+
+<div class="navbar-collapse" style="display:flex;">
+
+<ul class="navbar-nav ms-auto">
+
+<li class="nav-item">
+<a class="nav-link" href="#home">Home</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="#dash">Status</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="#zones">Safe Zones</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="#guide">Guide</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="#radio">Signals</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="#join">Join</a>
+</li>
+
+</ul>
+
+</div>
+</div>
+</nav>
+
+
+<section class="hero" id="home">
+
+<div class="htxt">
+
+<p class="tag">YEAR 3026 // HUMANITY IS FALLING</p>
+
+<h1>THE LAST <span class="last">HUMAN</span></h1>
+
+<p>
+The world we knew is gone. Cities have fallen, resources are running out and dangerous creatures control the outside world. Humanity's survival now depends on us.
+</p>
+
+<div class="hbtn">
+
+<a href="#zones" class="btn1">FIND SAFE ZONES</a>
+
+<a href="#guide" class="btn2">SURVIVAL GUIDE</a>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section class="sec" id="dash">
+
+<h2 class="title">GLOBAL STATUS</h2>
+
+<p class="desc">Current survival network information - Earth 3026</p>
+
+<div class="row">
+
+<div class="col">
+<div class="sbox">
+<p class="head">HUMAN POPULATION</p>
+<div class="num">12,840</div>
+<p class="warn">Population decreasing</p>
+</div>
+</div>
+
+<div class="col">
+<div class="sbox">
+<p class="head">ACTIVE SAFE ZONES</p>
+<div class="num">08</div>
+<p class="safe">Some zones operational</p>
+</div>
+</div>
+
+<div class="col">
+<div class="sbox">
+<p class="head">THREAT LEVEL</p>
+<div class="num">HIGH</div>
+<p class="warn">Danger outside walls</p>
+</div>
+</div>
+
+<div class="col">
+<div class="sbox">
+<p class="head">COMMUNICATION</p>
+<div class="num">32%</div>
+<p class="warn">Signal unstable</p>
+</div>
+</div>
+
+</div>
+
+<h4>AVAILABLE RESOURCES</h4>
+
+<div class="row">
+
+<div class="col">
+<div class="sbox">
+<p>WATER SUPPLY</p>
+<div class="bar">
+<div class="water"></div>
+</div>
+</div>
+</div>
+
+<div class="col">
+<div class="sbox">
+<p>FOOD SUPPLY</p>
+<div class="bar">
+<div class="food"></div>
+</div>
+</div>
+</div>
+
+<div class="col">
+<div class="sbox">
+<p>POWER SUPPLY</p>
+<div class="bar">
+<div class="power"></div>
+</div>
+</div>
+</div>
+
+</div>
+
+</section>
+
+
+<section class="sec" id="zones">
+
+<h2 class="title">SURVIVAL ZONES</h2>
+<p class="desc">Explore the remaining human settlements.</p>
+
+<div class="row">
+
+<div class="card">
+    <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455" class="pic">
+<div class="info">
+<h4 class="zname">ZONE 01 - NEO CITY</h4>
+        <p class="zstatus">● SAFE ZONE</p>
+<p>One of the largest remaining human settlements. Food and medical facilities are available.</p>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2" class="pic">
+    <div class="info">
+<h4 class="zname">ZONE 02 - IRON WALL</h4>
+<p class="restrict">● RESTRICTED</p>
+        <p>A military controlled area. Entry is allowed only with special permission.</p>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1518005020951-eccb494ad742" class="pic">
+<div class="info">
+<h4 class="zname">ZONE 03 - DEAD CITY</h4>
+            <p class="unknown">● UNKNOWN</p>
+<p>No communication has been received from this area for several months.</p>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e" class="pic">
+        <div class="info">
+<h4 class="zname">ZONE 04 - GREENLAND</h4>
+<p class="zstatus">● SAFE ZONE</p>
+<p>A small settlement surrounded by forests and natural water resources.</p>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455" class="pic">
+<div class="info">
+        <h4 class="zname">ZONE 05 - RED VALLEY</h4>
+<p class="restrict">● RESTRICTED</p>
+<p>High radiation levels have been detected. Travelling alone is not recommended.</p>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455" class="pic">
+<div class="info">
+            <h4 class="zname">ZONE 06 - LOST BASE</h4>
+<p class="unknown">● UNKNOWN</p>
+<p>An abandoned research facility. Its current condition is unknown.</p>
+            </div>
+</div>
+
+</div>
+</section>
+
+
+<section class="sec" id="guide">
+
+        <h2 class="title">SURVIVAL PROTOCOL</h2>
+<p class="desc">Basic rules every survivor must follow.</p>
+
+<div class="row">
+
+<div class="half">
+
+<div class="gbox">
+
+<div class="item">
+<span class="no">01</span>
+Always carry drinking water.
+</div>
+
+<div class="item">
+<span class="no">02</span>
+Never travel alone outside safe zones.
+</div>
+
+<div class="item">
+<span class="no">03</span>
+Keep emergency communication equipment.
+</div>
+
+<div class="item">
+<span class="no">04</span>
+Avoid unknown buildings and tunnels.
+</div>
+
+<div class="item">
+<span class="no">05</span>
+Save food and medical supplies.
+</div>
+
+</div>
+
+</div>
+
+<div class="half">
+
+<div class="danger">
+
+<h4>WARNING: OUTSIDE WORLD</h4>
+
+<p>
+The outside environment is extremely dangerous. Do not leave your settlement without proper equipment and permission.
+</p>
+
+<p class="bottom">SURVIVAL NETWORK ALERT - LEVEL 4</p>
+
+</div>
+
+</div>
+
+</div>
+</section>
+
+
+<section class="sec">
+
+<h2 class="title">THREAT DATABASE</h2>
+
+<p class="desc">Known threats reported by survival network members.</p>
+
+<div class="row">
+
+<div class="threat">
+<h4>THE WALKERS</h4>
+<p>Slow moving creatures usually found near abandoned cities.</p>
+<p class="warn">THREAT LEVEL: MEDIUM</p>
+</div>
+
+<div class="threat">
+<h4>THE HUNTERS</h4>
+<p>Fast and dangerous creatures that hunt during nighttime.</p>
+<p class="warn">THREAT LEVEL: HIGH</p>
+</div>
+
+<div class="threat">
+<h4>THE UNKNOWN</h4>
+<p>Unidentified life forms. Their behaviour and abilities are still unknown.</p>
+<p class="warn">THREAT LEVEL: CRITICAL</p>
+</div>
+
+</div>
+</section>
+
+
+<section class="sec" id="radio">
+
+<h2 class="title">LAST SIGNALS</h2>
+<p class="desc">Recent transmissions received from different locations.</p>
+
+<div class="row">
+
+<div class="sig">
+
+<p class="sighead">SIGNAL #001 // NEO CITY</p>
+
+<p class="sigtext">RECEIVED: 3026.08.14</p>
+
+<p class="message">
+"We are still alive. Supplies are getting low. Please send help."
+</p>
+
+<div class="rowline">
+<span class="sstate">SIGNAL RECEIVED</span>
+</div>
+
+</div>
+
+<div class="sig">
+
+<p class="sighead">SIGNAL #002 // UNKNOWN ZONE</p>
+
+<p class="sigtext">RECEIVED: 3026.07.29</p>
+
+<p class="message">
+"Do not come here. Something is watching us from the forest."
+</p>
+
+<div class="rowline">
+<span class="warn">WARNING SIGNAL</span>
+</div>
+
+</div>
+
+<div class="sig">
+
+<p class="sighead">SIGNAL #003 // IRON WALL</p>
+
+<p class="sigtext">RECEIVED: 3026.06.18</p>
+
+<p class="message">
+"All gates are closed. Nobody is allowed to leave the settlement."
+</p>
+
+<div class="rowline">
+<span class="sstate">SIGNAL RECEIVED</span>
+</div>
+
+</div>
+
+<div class="sig">
+
+<p class="sighead">SIGNAL #004 // LOST BASE</p>
+
+<p class="sigtext">RECEIVED: 3026.05.02</p>
+
+<p class="message">
+"Can anybody hear us? Our communication system is failing."
+</p>
+
+<div class="rowline">
+<span class="warn">WEAK SIGNAL</span>
+</div>
+
+</div>
+
+</div>
+</section>
+
+
+<section class="sec" id="join">
+
+<h2 class="title">JOIN THE SURVIVAL NETWORK</h2>
+
+<p class="desc">Every human matters. Register yourself as a survivor.</p>
+
+<div class="joinbox">
+
+<form>
+
+<label>Survivor Name</label>
+<input type="text" id="nm" placeholder="Enter your name">
+
+<label>Shelter Location</label>
+<input type="text" id="sh" placeholder="Enter your location">
+
+<label>Survival Skills</label>
+<input type="text" id="sk" placeholder="Enter your skills">
+
+<label>Survival Status</label>
+<input type="text" id="st" placeholder="Enter your current status">
+
+<label>Message</label>
+<textarea id="msg" rows="4" placeholder="Write your message"></textarea>
+
+<br><br>
+
+<button type="button" class="btn1" disabled>REGISTER SURVIVOR</button>
+
+<p class="bottom">Registration preview only. Network connection unavailable.</p>
+
+</form>
+
+</div>
+
+
+</section>
+
+<footer class="foot">
+
+<h4>THE LAST <span>HUMAN</span></h4>
+
+<p>Survival Network 3026</p>
+
+<p>Humanity is not finished yet.</p>
+
+<p>© 3026 THE LAST HUMAN. ALL RIGHTS RESERVED.</p>
+
+</footer>
+
+</body>
+</html>
